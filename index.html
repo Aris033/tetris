@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tetris — Static Vanilla JS</title>
+  <meta name="description" content="Tetris clásico en HTML/CSS/JS puro. 100% estático, sin dependencias, listo para GitHub Pages.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>🧱 Tetris</h1>
+    <div class="stats">
+      <div>Puntuación: <span id="score">0</span></div>
+      <div>Líneas: <span id="lines">0</span></div>
+      <div>Nivel: <span id="level">1</span></div>
+      <div>Récord: <span id="highScore">0</span></div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="controls">
+      <button id="startPauseBtn" class="btn" aria-pressed="false">▶️ Empezar</button>
+      <button id="resetBtn" class="btn">🔄 Reiniciar</button>
+      <label class="control">
+        Velocidad
+        <select id="speedSelect" aria-label="Velocidad">
+          <option value="1">Normal</option>
+          <option value="2">Rápida</option>
+          <option value="0.6">Lenta</option>
+        </select>
+      </label>
+      <label class="control">
+        <input type="checkbox" id="vibrationToggle" />
+        Vibración al encajar
+      </label>
+    </section>
+
+    <div class="stage-wrap">
+      <canvas id="game" width="300" height="600" aria-label="Área de juego Tetris" role="img" tabindex="0"></canvas>
+      <div class="sidepanels">
+        <div class="panel">
+          <h3>Siguiente</h3>
+          <canvas id="next" width="120" height="120"></canvas>
+        </div>
+        <div class="panel">
+          <h3>Hold</h3>
+          <canvas id="hold" width="120" height="120"></canvas>
+          <small class="muted">Tecla C</small>
+        </div>
+        <div class="panel help">
+          <h3>Controles</h3>
+          <p>←/→ mover · ↓ caer<br>Z/X rotar · Space caída dura<br>P pausa · R reiniciar · C hold</p>
+        </div>
+      </div>
+
+      <div class="overlay" id="overlay" aria-live="polite">
+        <div class="overlay-content">
+          <h2 id="overlayTitle">Pulsa “Empezar”</h2>
+          <p>Controles: ← → ↓ · Z/X · Space · C</p>
+        </div>
+      </div>
+
+      <div class="touch">
+        <div class="row">
+          <button class="t-btn" data-act="left">◀</button>
+          <button class="t-btn" data-act="down">▼</button>
+          <button class="t-btn" data-act="right">▶</button>
+        </div>
+        <div class="row">
+          <button class="t-btn" data-act="rotL">↺</button>
+          <button class="t-btn" data-act="drop">⤓</button>
+          <button class="t-btn" data-act="rotR">↻</button>
+        </div>
+        <div class="row">
+          <button class="t-btn" data-act="hold">HOLD</button>
+          <button class="t-btn" data-act="pause">⏸</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>Vanilla HTML/CSS/JS. Listo para GitHub Pages.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
